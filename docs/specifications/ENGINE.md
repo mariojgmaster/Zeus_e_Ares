@@ -49,3 +49,6 @@ Chrome trace evidence: normal candidate 59.81 animation callbacks/s, 58.48 prese
 
 
 P3.1.2 candidate: minimal numeric RAF collector, mirrored full/light/minimal comparison, explicit minimal release route with unchanged P3 thresholds. No renderer promotion or measured gain. [Specification](../P3.1.2-MINIMAL-INSTRUMENTATION.md).
+
+
+ENG-24 (P3.2 candidate): reduce recurring application-level allocations from the active frame path without changing behavior: fixed-roster fish pose/mask/depth-order scratch, scalar current-field evaluation, in-place food/ripple compaction, persistent depth/parallax buffers. This is targeted reduction, not a zero-allocation guarantee. Preserve all existing rendering modes and visual/biological state. Require CI, same-device before/after A/B, long-frame tails, and visual/behavioral regression before further batching/LOD work. See [P3.2](../P3.2-FRAME-ALLOCATION-REDUCTION.md).
