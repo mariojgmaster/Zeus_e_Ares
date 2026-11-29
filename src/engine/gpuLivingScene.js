@@ -1,11 +1,13 @@
 import {plantProfile,plantPhase,wakeTarget,advanceWake} from './livingVegetation.js';
 import {cameraFactor,PLANES} from './parallaxScene.js';
-export function createPoseState(layers){const wakes=new Map();return {update(time,dt,flow,fish,on){return {time,flow:on?flow:0,wakes:layers.map(l=>{if(!on){wakes.delete(l.id);return 0;}const v=advanceWake(wakes.get(l.id)??0,wakeTarget(l,fish),dt);wakes.set(l.id,v);return v;})};}};}
+export function createPoseState(layers){const wakes=new Map(),wakeValues=new Array(layers.length).fill(0),pose={time:0,flow:0,wakes:wakeValues};return {update(time,dt,flow,fish,on){pose.time=time;pose.flow=on?flow:0;for(let i=0;i<layers.length;i++){const l=layers[i];if(!on){wakes.delete(l.id);wakeValues[i]=0;continue;}const v=advanceWake(wakes.get(l.id)??0,wakeTarget(l,fish),dt);wakes.set(l.id,v);wakeValues[i]=v;}return pose;}};}
+export function createMaskRegionScratch(){return {regions:new Array(PLANES.length).fill(null),rects:PLANES.map(()=>[0,0,0,0])};}
 // Conservative projected fish bounds, in native scene pixels, per depth plane.
 // Include both camera transforms, bilinear sampling halo and the whole animated body.
-export function maskRegions(fish,rect,shift,w,h){
- return PLANES.map(z=>{
-  let minX=w,minY=h,maxX=0,maxY=0;
+export function maskRegions(fish,rect,shift,w,h,scratch=null){
+ const result=scratch?.regions??new Array(PLANES.length);
+ for(let i=0;i<PLANES.length;i++){
+  const z=PLANES[i];let minX=w,minY=h,maxX=0,maxY=0;
   for(const f of fish){if(f.z>=z)continue;
    const r=f.width*1.5+12,k=cameraFactor(f.z)-cameraFactor(z);
    const x=(f.x-rect.x+shift[0]*rect.dw*k)/rect.dw*w,y=(f.y-rect.y+shift[1]*rect.dh*k)/rect.dh*h;
@@ -13,8 +15,9 @@ export function maskRegions(fish,rect,shift,w,h){
    minX=Math.min(minX,Math.floor(x-rx));minY=Math.min(minY,Math.floor(y-ry));maxX=Math.max(maxX,Math.ceil(x+rx));maxY=Math.max(maxY,Math.ceil(y+ry));
   }
   const x=Math.max(0,minX),y=Math.max(0,minY),right=Math.min(w,maxX),bottom=Math.min(h,maxY);
-  return right>x&&bottom>y?[x,y,right-x,bottom-y]:null;
- });
+  if(right>x&&bottom>y){const region=scratch?scratch.rects[i]:[0,0,0,0];region[0]=x;region[1]=y;region[2]=right-x;region[3]=bottom-y;result[i]=region;}else result[i]=null;
+ }
+ return result;
 }
 // Same conservative projected bounds as the original. At most two non-overlapping scissors.
 export function smartMaskRegions(fish,rect,shift,w,h){
