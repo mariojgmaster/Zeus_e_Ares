@@ -100,4 +100,4 @@ Chrome trace evidence: normal candidate 59.81 animation callbacks/s, 58.48 prese
 
 P3.1.2 candidate: minimal numeric RAF collector, mirrored full/light/minimal comparison, explicit minimal release route with unchanged P3 thresholds. No renderer promotion or measured gain. [Specification](P3.1.2-MINIMAL-INSTRUMENTATION.md).
 
-P3.2 candidate: targeted frame-allocation reduction (reusable fish scratch, scalar current field, in-place food/ripple compaction, persistent depth/parallax buffers). No biological, visual, geometry, resolution or quality changes. CI and physical A/B evidence required before further optimization or Driftwood. [Specification](P3.2-FRAME-ALLOCATION-REDUCTION.md).
+P3.2 candidate: targeted frame-allocation reduction (reusable fish/pose/mask scratch, scalar current field, in-place food/ripple compaction, persistent depth/parallax buffers). No biological, visual, geometry, resolution or quality changes. CI and physical A/B evidence required before further optimization or Driftwood. [Specification](P3.2-FRAME-ALLOCATION-REDUCTION.md).
